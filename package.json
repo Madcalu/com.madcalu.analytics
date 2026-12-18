@@ -1,0 +1,15 @@
+{
+  "name": "com.madcalu.analytics",
+  "version": "0.1.0",
+  "displayName": "Madcalu Analytics",
+  "description": "Game-agnostic analytics sink with batched HTTP capture (PostHog) and a fully disabled no-key default.",
+  "unity": "6000.3",
+  "author": {
+    "name": "Madcalu"
+  },
+  "keywords": [
+    "analytics",
+    "posthog",
+    "telemetry"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Madcalu.Analytics.Tests",
+  "rootNamespace": "Madcalu.Analytics.Tests",
+  "references": [
+    "Madcalu.Analytics",
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll",
+    "Newtonsoft.Json.dll"
+  ],
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ]
+}

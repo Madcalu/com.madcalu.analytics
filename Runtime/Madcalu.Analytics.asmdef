@@ -1,0 +1,14 @@
+{
+  "name": "Madcalu.Analytics",
+  "rootNamespace": "Madcalu.Analytics",
+  "references": [
+    "Madcalu.Tick"
+  ],
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "Newtonsoft.Json.dll"
+  ],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "noEngineReferences": false
+}
