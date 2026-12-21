@@ -1,0 +1,43 @@
+# Madcalu package release (see regarplantas ARCHITECTURE.md "Git flow and versioning").
+# On every push to main, each package.json whose version has no tag yet gets
+# tagged and released, using the matching CHANGELOG.md section as notes.
+# TAG_MODE: single   -> package.json at repo root, tag vX.Y.Z
+#           shared   -> Packages/*/package.json share one version, tag vX.Y.Z
+#           prefixed -> Packages/com.madcalu.<a>.<b>/ tagged <b>/vX.Y.Z
+name: release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+env:
+  TAG_MODE: single
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Tag and release new versions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$TAG_MODE" = single ]; then files=package.json; else files=$(ls Packages/*/package.json); fi
+          for f in $files; do
+            dir=$(dirname "$f"); name=$(jq -r .name "$f"); ver=$(jq -r .version "$f")
+            case "$TAG_MODE" in
+              prefixed) tag="${name##*.}/v$ver" ;;
+              *) tag="v$ver" ;;
+            esac
+            if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then echo "$tag exists"; continue; fi
+            notes=$(awk -v v="$ver" '$0 ~ "^## \\[?"v"\\]?" {p=1; next} /^## / {if (p) exit} p' "$dir/CHANGELOG.md" 2>/dev/null || true)
+            [ -n "$notes" ] || notes="$name $ver"
+            git tag -a "$tag" -m "$name $ver"
+            git push origin "$tag"
+            gh release create "$tag" --title "$name $ver" --notes "$notes"
+          done
