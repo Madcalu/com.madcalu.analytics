@@ -53,7 +53,6 @@ namespace Madcalu.Analytics
                 lock (pending)
                 {
                     if (pending.Count == 0) break;
-                    if (!forceAll && pending.Count < batch) break;
                     item = pending.Dequeue();
                 }
                 inner.Track(item.Value.name, item.Value.props);
