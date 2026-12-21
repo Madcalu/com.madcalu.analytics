@@ -17,7 +17,7 @@ namespace Madcalu.Analytics
         public AnalyticsService(AnalyticsSettings settings, IAnalyticsSink configuredSink)
         {
             Settings = settings;
-            inner = settings != null && settings.IsConfigured && configuredSink != null ? configuredSink : NullAnalyticsSink.Instance;
+            inner = settings != null && settings.IsConfigured && configuredSink != null ? configuredSink : new NullAnalyticsSink();
         }
 
         public AnalyticsSettings Settings { get; }
